@@ -4,6 +4,8 @@ from django.core.validators import MinValueValidator
 # Create your models here.
 class Categoria(models.Model):
     nombre = models.CharField(max_length=100, unique=True)
+    def __str__(self):
+        return self.nombre
 
 class Producto(models.Model):
     nombre = models.CharField(max_length=100)
@@ -12,3 +14,5 @@ class Producto(models.Model):
     stock = models.PositiveIntegerField()
     categoria = models.ForeignKey(Categoria, on_delete=models.PROTECT)
     fecha_creacion = models.DateTimeField(auto_now_add=True)
+    def __str__(self):
+        return self.nombre
