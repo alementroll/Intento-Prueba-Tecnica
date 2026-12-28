@@ -56,3 +56,19 @@ La api queda disponible en http://127.0.0.1:8000/api/, para detenerlo ocupar Ctr
 ```powershell
 py manage.py test
 ```
+
+## Decisiones y observaciones
+
+1. Se ocupo en el modelo de productos en la columna de categorias la opcion de eliminacion Protect, porque esta bloquea la eliminacion de cualquier categoria si tiene algun producto enlazado a el, y se ocupo para mostrar el error de eliminar una categoria con productos dentro el error 409 en vez del 400, porque este error no fue producto de un error del cliente, sino que su solicitud choca con las reglas del sistema.
+
+2. Se uso `request.query_params` en `get_queryset` para filtrar los productos por categoría en vez de una libreria como `django-filter` porque el enunciado pedia soluciones simples, y agregar una libreria complicaria mas la configuracion que tendria que hacer el usuario para hacer funcionar el proyecto.
+
+3. Antes al ingresar en la url una categoría con letras daba un error 500, ahora se controlo y definio ese error para que diera un error 400 al validar que el valor sea solo digitos antes de filtrar el producto, avisando al usuario del ingreso de un valor invalido para la categoria.
+
+4. Una mejora pendiente es el listado que devuelve todo de una vez, al escalar el proyecto la respuesta de cada listado seria enorme, a futuro se podria implementar la paginacion.
+
+5. Tambien se podrian generar mas pruebas, actualmente se cuenta con dos y no alcanzan a cubrir el filtro, o la búsqueda ni el borrado protegido, asi que a futuro se podrian crear mas pruebas para asegurar el funcionamiento correcto del proyecto.
+
+## Herramientas de IA utilizadas
+
+Ocupe La IA Claude con una skill llamada coding tutor, explicandome conceptos, pasos a seguir, buenas practicas y cosas necesarias para que un proyecto funcione, sin escribir la solucion por mi y ocupando codigo para explicarme el funcionamiento y el uso de cada parte.
