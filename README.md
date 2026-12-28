@@ -69,6 +69,8 @@ py manage.py test
 
 5. Tambien se podrian generar mas pruebas, actualmente se cuenta con dos y no alcanzan a cubrir el filtro, o la búsqueda ni el borrado protegido, asi que a futuro se podrian crear mas pruebas para asegurar el funcionamiento correcto del proyecto.
 
+6. El SECRET_KEY se lee en la variable `DJANGO_SECRET_KEY`, si no existe se usa la clave de desarrrollo para que el proyecto funcione sin configuracion extra
+
 ## Herramientas de IA utilizadas
 
 Ocupe La IA Claude con una skill llamada coding tutor, explicandome conceptos, pasos a seguir, buenas practicas y cosas necesarias para que un proyecto funcione, sin escribir la solucion por mi y ocupando codigo para explicarme el funcionamiento y el uso de cada parte.
